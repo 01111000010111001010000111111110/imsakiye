@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <title>Sonsuzluk ve Bir Gün</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@300;400;700&family=Parisienne&display=swap" rel="stylesheet" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #050505;
+      --fg: #ffffff;
+      --muted: #aaaaaa;
+      --glass: rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.12);
+      --accent: #ff9a9e;
+      --accent2: #a8c0ff;
+      --shadow: rgba(0,0,0,0.55);
+      --bar-bg: rgba(255,255,255,0.10);
+      --bar-fill: linear-gradient(to right, #a8c0ff, #3f2b96);
+      --tag-bg: rgba(255,255,255,0.10);
+      --tag-border: rgba(255,255,255,0.18);
+      --danger: rgba(255, 96, 96, 0.18);
+      --danger-border: rgba(255, 96, 96, 0.35);
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .stars-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px #fff; }
+      100% { opacity: 0; transform: scale(0.5); }
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 2px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));
+      animation: shoot linear 1.2s;
+      transform: rotate(45deg);
+      will-change: transform, opacity;
+    }
+
+    @keyframes shoot {
+      0% { transform: translate(110vw, -10vh) rotate(45deg); opacity: 1; }
+      100% { transform: translate(-10vw, 110vh) rotate(45deg); opacity: 0; }
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 30px;
+      border: 1px solid var(--glass-border);
+      padding: 46px 36px 26px;
+      width: min(92vw, 680px);
+      text-align: center;
+      z-index: 10;
+      box-shadow: 0 22px 55px var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      animation: cardFloat 6s ease-in-out infinite, fadeUp 1.2s ease-out forwards;
+      opacity: 0;
+      transform: translateY(40px);
+      overflow: hidden;
+    }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); box-shadow: 0 30px 65px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+    }
+
+    .top-actions {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .btn {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.9rem;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.03); box-shadow: 0 0 14px rgba(255,255,255,0.18); }
+    .btn:active { transform: scale(0.98); }
+    .btn.primary { border-color: rgba(168,192,255,0.45); }
+    .btn.ghost { background: rgba(255,255,255,0.06); }
+    .btn.danger { background: var(--danger); border-color: var(--danger-border); }
+
+    .music-waves {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .wave {
+      width: 3px;
+      height: 100%;
+      background: #fff;
+      animation: pulseWave 1s infinite ease-in-out;
+      transform-origin: bottom;
+      display: none;
+    }
+
+    .playing .wave { display: block; }
+    .wave:nth-child(1) { animation-delay: 0.1s; }
+    .wave:nth-child(2) { animation-delay: 0.25s; }
+    .wave:nth-child(3) { animation-delay: 0.45s; }
+
+    @keyframes pulseWave {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.85; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: "Parisienne", cursive;
+      font-size: clamp(2.8rem, 6vw, 3.6rem);
+      background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px rgba(255, 154, 158, 0.25);
+      line-height: 1.1;
+    }
+
+    .dynamic {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.92);
+      margin: 0 auto 16px;
+      max-width: 52ch;
+      letter-spacing: 0.2px;
+      text-shadow: 0 0 14px rgba(168,192,255,0.15);
+      min-height: 2.2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quote {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: #dddddd;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .quote::before, .quote::after { content: "~"; color: var(--accent); padding: 0 10px; }
+
+    .countdown-container {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 20px;
+      padding: 22px 18px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .countdown-container::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 60%);
+      animation: rotateGlow 10s linear infinite;
+    }
+
+    @keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .count-top {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+      align-items: start;
+    }
+
+    #event-title {
+      font-family: "Cinzel", serif;
+      font-size: 1.02rem;
+      letter-spacing: 2.5px;
+      color: var(--accent2);
+      text-shadow: 0 0 10px rgba(168, 192, 255, 0.45);
+    }
+
+    #countdown {
+      font-size: clamp(3rem, 8vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(to right, #a8c0ff, #3f2b96);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(168, 192, 255, 0.35));
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      letter-spacing: 0.4px;
+      color: rgba(255,255,255,0.92);
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill strong { font-weight: 700; color: #fff; }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.86rem;
+      letter-spacing: 0.4px;
+      color: rgba(255,255,255,0.92);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: #a8c0ff;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bar-bg);
+      border: 1px solid rgba(255,255,255,0.10);
+      overflow: hidden;
+    }
+
+    .bar.small { height: 8px; }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: var(--bar-fill);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.86rem;
+      letter-spacing: 0.3px;
+    }
+
+    .times {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .time-name {
+      font-family: "Cinzel", serif;
+      letter-spacing: 1.8px;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.80);
+      text-transform: uppercase;
+    }
+
+    .time-value {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.88);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .location-info {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 22px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+      flex: 0 0 auto;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 154, 158, 0.70); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 154, 158, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 154, 158, 0); }
+    }
+
+    .panel {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      outline: none;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    textarea { min-height: 96px; resize: vertical; }
+
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
+
+    .small {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.70);
+      letter-spacing: 0.4px;
+      line-height: 1.4;
+    }
+
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: rgba(255,255,255,0.10);
+      margin: 10px 0 6px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.90);
+      user-select: none;
+    }
+
+    .chip input { width: 16px; height: 16px; accent-color: #a8c0ff; }
+
+    .weekGrid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .weekItem {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .wkLeft { flex: 1; min-width: 0; }
+    .wkRight { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .wkDate {
+      font-size: 0.96rem;
+      color: rgba(255,255,255,0.94);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .wkHijri {
+      margin-top: 6px;
+      font-size: 0.80rem;
+      color: rgba(255,255,255,0.70);
+      letter-spacing: 0.3px;
+    }
+
+    .badges {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: rgba(168,192,255,0.10);
+      border: 1px solid rgba(168,192,255,0.20);
+      color: rgba(255,255,255,0.90);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 480px) {
+      .glass-card { padding: 40px 18px 22px; border-radius: 24px; }
+      .row { grid-template-columns: 1fr; }
+      .top-actions { top: 14px; left: 14px; right: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      body { overflow: auto; }
+      .shooting-star { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <audio id="bg-music" loop preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="stars-container" id="stars" aria-hidden="true"></div>
+
+  <div class="top-actions">
+    <button id="refresh-btn" class="btn" type="button">Yenile</button>
+
+    <button id="music-btn" class="btn" type="button" aria-pressed="false">
+      <span id="btn-text">Müziği Başlat</span>
+      <span class="music-waves" id="waves" aria-hidden="true">
+        <span class="wave"></span>
+        <span class="wave"></span>
+        <span class="wave"></span>
+      </span>
+    </button>
+  </div>
+
+  <div class="glass-card" role="region" aria-label="Sayfa kartı">
+    <h1>Zeynep & Levent</h1>
+    <div id="dynamic-message" class="dynamic">Zaman kalbin ritmine göre ayarlanıyor...</div>
+    <p class="quote">Mesafe sadece haritalarda olur. Güzel hemşirem, sen neredeysen benim zamanım oraya ayarlı...</p>
+
+    <div class="countdown-container" aria-live="polite">
+      <div class="count-top">
+        <div id="event-title">Vakit Bekleniyor...</div>
+        <div id="countdown">--:--:--</div>
+
+        <div class="strip">
+          <span class="pill">Şu an oruçta mıyım? <strong id="fasting-now">--</strong></span>
+          <span class="pill"><span id="phase-label">--</span></span>
+          <label class="toggle" for="alerts-toggle">
+            <input id="alerts-toggle" type="checkbox" />
+            <span>Uyarı sesi</span>
+            <strong id="audio-status">Kilitli</strong>
+          </label>
+          <button id="test-sound" class="btn" type="button">Test</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="bar"><div class="fill" id="main-fill"></div></div>
+          <div class="bar-info">
+            <span id="main-progress-label">--</span>
+            <span id="main-progress-minutes">--</span>
+          </div>
+        </div>
+
+        <div class="times">
+          <div class="time-row">
+            <div class="time-left">
+              <span class="time-name">İmsak</span>
+              <span class="time-value" id="imsak-time">--:--</span>
+            </div>
+            <span class="tag" id="imsak-tag">--</span>
+          </div>
+          <div class="bar small"><div class="fill" id="imsak-fill"></div></div>
+
+          <div class="time-row">
+            <div class="time-left">
+              <span class="time-name">İftar</span>
+              <span class="time-value" id="iftar-time">--:--</span>
+            </div>
+            <span class="tag" id="iftar-tag">--</span>
+          </div>
+          <div class="bar small"><div class="fill" id="iftar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="location-info">
+      <div class="pulse-dot" aria-hidden="true"></div>
+      <span id="location-status">Gökyüzünden yıldızların konumu alınıyor...</span>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <input id="city-input" type="text" inputmode="text" placeholder="Şehir (örn: Niğde)" autocomplete="off" />
+        <input id="country-input" type="text" inputmode="text" placeholder="Ülke (örn: Turkey)" autocomplete="off" />
+      </div>
+      <div class="row">
+        <input id="method-input" type="number" inputmode="numeric" placeholder="Method (örn: 13)" min="0" max="99" />
+        <button id="apply-city-btn" class="btn" type="button">Şehirle Ayarla</button>
+      </div>
+      <div class="small" id="hint">
+        Konum izni vermezsen şehir girip ayarlayabilirsin. Konum alınınca şehir otomatik doldurulur. Uyarı sesi için bir kere ekrana tıklamak yeter.
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <label class="toggle" for="daily-msg-toggle">
+          <input id="daily-msg-toggle" type="checkbox" />
+          <span>Günlük 1 mesaj</span>
+          <strong id="daily-msg-state">--</strong>
+        </label>
+        <button id="daily-next-btn" class="btn ghost" type="button">Bugünkü mesajı değiştir</button>
+      </div>
+
+      <div class="row">
+        <select id="daily-tag-select">
+          <option value="ANY">Günlük filtre: Hepsi</option>
+          <option value="ROMANTIK">Günlük filtre: Romantik</option>
+          <option value="DUA">Günlük filtre: Dua</option>
+          <option value="KISA">Günlük filtre: Kısa</option>
+          <option value="UZUN">Günlük filtre: Uzun</option>
+        </select>
+        <button id="seed-more-btn" class="btn primary" type="button">Varsayılan bankayı yükle</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <select id="sel-msg-phase">
+          <option value="ANY">Faz: Hepsi</option>
+          <option value="BEFORE_IMSAK">Faz: İmsak öncesi</option>
+          <option value="FASTING">Faz: Oruç</option>
+          <option value="AFTER_IFTAR">Faz: İftar sonrası</option>
+        </select>
+
+        <select id="sel-msg-band">
+          <option value="ANY">Zaman: Hepsi</option>
+          <option value="MORNING">Zaman: Sabah</option>
+          <option value="DAY">Zaman: Gün</option>
+          <option value="EVENING">Zaman: Akşam</option>
+          <option value="NIGHT">Zaman: Gece</option>
+        </select>
+      </div>
+
+      <div class="chips" id="editor-tags">
+        <label class="chip"><input type="checkbox" value="ROMANTIK" />Romantik</label>
+        <label class="chip"><input type="checkbox" value="DUA" />Dua</label>
+        <label class="chip"><input type="checkbox" value="KISA" />Kısa</label>
+        <label class="chip"><input type="checkbox" value="UZUN" />Uzun</label>
+      </div>
+
+      <textarea id="txt-msg" placeholder="Yeni mesaj… (örn: {cityPart} adın içimde, {a}.)"></textarea>
+
+      <div class="row">
+        <button id="btn-msg-save" class="btn primary" type="button">Ekle</button>
+        <button id="btn-msg-cancel" class="btn ghost" type="button" disabled>Vazgeç</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <input id="msg-search" type="text" placeholder="Ara (metin içinde)..." autocomplete="off" />
+        <select id="filter-tag-select">
+          <option value="ANY">Filtre: Hepsi</option>
+          <option value="ROMANTIK">Filtre: Romantik</option>
+          <option value="DUA">Filtre: Dua</option>
+          <option value="KISA">Filtre: Kısa</option>
+          <option value="UZUN">Filtre: Uzun</option>
+        </select>
+      </div>
+
+      <div class="weekGrid" id="msg-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const PERSON_A = "Zeynep";
+    const PERSON_B = "Levent";
+
+    const starsContainer = document.getElementById("stars");
+    const musicBtn = document.getElementById("music-btn");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const applyCityBtn = document.getElementById("apply-city-btn");
+    const testSoundBtn = document.getElementById("test-sound");
+    const alertsToggle = document.getElementById("alerts-toggle");
+    const audioStatusEl = document.getElementById("audio-status");
+
+    const bgMusic = document.getElementById("bg-music");
+    const waves = document.getElementById("waves");
+    const btnText = document.getElementById("btn-text");
+
+    const statusEl = document.getElementById("location-status");
+    const titleEl = document.getElementById("event-title");
+    const timerEl = document.getElementById("countdown");
+    const dynamicEl = document.getElementById("dynamic-message");
+
+    const fastingNowEl = document.getElementById("fasting-now");
+    const phaseLabelEl = document.getElementById("phase-label");
+
+    const mainFillEl = document.getElementById("main-fill");
+    const mainLabelEl = document.getElementById("main-progress-label");
+    const mainMinutesEl = document.getElementById("main-progress-minutes");
+
+    const imsakTimeEl = document.getElementById("imsak-time");
+    const iftarTimeEl = document.getElementById("iftar-time");
+    const imsakTagEl = document.getElementById("imsak-tag");
+    const iftarTagEl = document.getElementById("iftar-tag");
+    const imsakFillEl = document.getElementById("imsak-fill");
+    const iftarFillEl = document.getElementById("iftar-fill");
+
+    const cityInput = document.getElementById("city-input");
+    const countryInput = document.getElementById("country-input");
+    const methodInput = document.getElementById("method-input");
+
+    const dailyToggle = document.getElementById("daily-msg-toggle");
+    const dailyStateEl = document.getElementById("daily-msg-state");
+    const dailyNextBtn = document.getElementById("daily-next-btn");
+    const dailyTagSelect = document.getElementById("daily-tag-select");
+    const seedMoreBtn = document.getElementById("seed-more-btn");
+
+    const selMsgPhase = document.getElementById("sel-msg-phase");
+    const selMsgBand = document.getElementById("sel-msg-band");
+    const editorTagsWrap = document.getElementById("editor-tags");
+    const txtMsg = document.getElementById("txt-msg");
+    const btnMsgSave = document.getElementById("btn-msg-save");
+    const btnMsgCancel = document.getElementById("btn-msg-cancel");
+
+    const msgSearch = document.getElementById("msg-search");
+    const filterTagSelect = document.getElementById("filter-tag-select");
+    const msgList = document.getElementById("msg-list");
+
+    const DEFAULT_CITY = "Niğde";
+    const DEFAULT_COUNTRY = "Turkey";
+    const DEFAULT_METHOD = 13;
+
+    const LS_PREFS = "chesscake_ramazan_prefs_v4";
+    const LS_CACHE = "chesscake_ramazan_cache_v3";
+    const LS_ALERTS = "chesscake_ramazan_alerts_v1";
+    const LS_MSG_BANK = "cc_msg_bank_v2";
+    const LS_DAILY_SEQ = "cc_daily_seq_v2";
+
+    const prefs = loadPrefs();
+    cityInput.value = prefs.city;
+    countryInput.value = prefs.country;
+    methodInput.value = String(prefs.method);
+    alertsToggle.checked = !!prefs.alertsEnabled;
+    dailyToggle.checked = !!prefs.dailyMessageMode;
+    dailyTagSelect.value = prefs.dailyTag || "ANY";
+
+    let isPlaying = false;
+    bgMusic.volume = 0.35;
+
+    let tickTimer = null;
+
+    let timings = {
+      imsak: null,
+      maghrib: null,
+      imsakEpoch: null,
+      maghribEpoch: null,
+      nextImsakEpoch: null
+    };
+
+    let audioCtx = null;
+    let audioUnlocked = false;
+
+    let msgEditingId = null;
+
+    initStars();
+    startShootingStars();
+    initMusic();
+    initAudioUnlock();
+    syncAudioStatus();
+
+    ensureDefaultMessageBank(420);
+    renderMsgBankUI();
+    syncDailyUI();
+
+    refreshBtn.addEventListener("click", () => boot(true));
+    applyCityBtn.addEventListener("click", () => applyManualCity());
+
+    alertsToggle.addEventListener("change", () => {
+      savePrefs({ ...prefs, alertsEnabled: alertsToggle.checked });
+      syncAudioStatus();
+    });
+
+    testSoundBtn.addEventListener("click", async () => {
+      await unlockAudioIfNeeded();
+      playChime("test");
+    });
+
+    dailyToggle.addEventListener("change", () => {
+      savePrefs({ ...prefs, dailyMessageMode: dailyToggle.checked });
+      localStorage.removeItem(LS_DAILY_SEQ);
+      syncDailyUI();
+      forceRefreshDynamic();
+    });
+
+    dailyTagSelect.addEventListener("change", () => {
+      savePrefs({ ...prefs, dailyTag: dailyTagSelect.value });
+      localStorage.removeItem(LS_DAILY_SEQ);
+      forceRefreshDynamic();
+    });
+
+    dailyNextBtn.addEventListener("click", () => {
+      if (!prefs.dailyMessageMode) {
+        prefs.dailyMessageMode = true;
+        dailyToggle.checked = true;
+        savePrefs({ ...prefs, dailyMessageMode: true });
+      }
+      advanceTodayDailyMessage();
+      forceRefreshDynamic(true);
+    });
+
+    seedMoreBtn.addEventListener("click", () => {
+      ensureDefaultMessageBank(420, true);
+      renderMsgBankUI();
+      localStorage.removeItem(LS_DAILY_SEQ);
+      forceRefreshDynamic(true);
+    });
+
+    btnMsgSave.addEventListener("click", () => {
+      upsertMsgFromEditor();
+      renderMsgBankUI();
+      localStorage.removeItem(LS_DAILY_SEQ);
+      forceRefreshDynamic(true);
+    });
+
+    btnMsgCancel.addEventListener("click", () => {
+      cancelEditMsg();
+    });
+
+    msgSearch.addEventListener("input", () => renderMsgBankUI());
+    filterTagSelect.addEventListener("change", () => renderMsgBankUI());
+
+    boot(false);
+
+    function initMusic() {
+      musicBtn.addEventListener("click", async () => {
+        await unlockAudioIfNeeded();
+        if (isPlaying) {
+          bgMusic.pause();
+          waves.classList.remove("playing");
+          btnText.textContent = "Müziği Başlat";
+          musicBtn.setAttribute("aria-pressed", "false");
+          isPlaying = false;
+          return;
+        }
+        try {
+          await bgMusic.play();
+          waves.classList.add("playing");
+          btnText.textContent = "Sesi Kapat";
+          musicBtn.setAttribute("aria-pressed", "true");
+          isPlaying = true;
+        } catch {
+          statusEl.textContent = "Tarayıcı oynatmayı engelledi. Bir daha tıkla ya da sesi sonra aç.";
+        }
+      });
+    }
+
+    function initAudioUnlock() {
+      const once = async () => {
+        await unlockAudioIfNeeded();
+        window.removeEventListener("pointerdown", once);
+        window.removeEventListener("keydown", once);
+      };
+      window.addEventListener("pointerdown", once, { passive: true });
+      window.addEventListener("keydown", once);
+    }
+
+    async function unlockAudioIfNeeded() {
+      if (audioUnlocked) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+        audioUnlocked = true;
+      } catch {
+        audioUnlocked = false;
+      }
+      syncAudioStatus();
+    }
+
+    function syncAudioStatus() {
+      if (!prefs.alertsEnabled) {
+        audioStatusEl.textContent = "Kapalı";
+        return;
+      }
+      audioStatusEl.textContent = audioUnlocked ? "Hazır" : "Kilitli";
+    }
+
+    function playChime(kind) {
+      if (!prefs.alertsEnabled) return;
+      if (!audioUnlocked || !audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      master.connect(audioCtx.destination);
+
+      const freqs = kind === "imsak"
+        ? [523.25, 659.25, 783.99]
+        : kind === "iftar"
+          ? [392.00, 523.25, 659.25]
+          : [440.00, 554.37, 659.25];
+
+      freqs.forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now + i * 0.12);
+        g.gain.setValueAtTime(0.0001, now + i * 0.12);
+        g.gain.exponentialRampToValueAtTime(0.25, now + i * 0.12 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.22);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now + i * 0.12);
+        osc.stop(now + i * 0.12 + 0.25);
+      });
+
+      speak(kind);
+    }
+
+    function speak(kind) {
+      if (!prefs.alertsEnabled) return;
+      if (!("speechSynthesis" in window)) return;
+
+      const txt = kind === "imsak"
+        ? "İmsak vakti."
+        : kind === "iftar"
+          ? "İftar vakti. Afiyet olsun."
+          : "Test.";
+
+      try {
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = "tr-TR";
+        u.rate = 1;
+        u.pitch = 1;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function initStars() {
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const count = prefersReduced ? 60 : Math.min(160, Math.floor((window.innerWidth * window.innerHeight) / 9000));
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = (Math.random() * 100).toFixed(3) + "vw";
+        star.style.top = (Math.random() * 100).toFixed(3) + "vh";
+        const size = (Math.random() * 2.6 + 0.6).toFixed(2);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.animationDuration = (Math.random() * 3 + 2).toFixed(2) + "s";
+        star.style.animationDelay = (Math.random() * 5).toFixed(2) + "s";
+        starsContainer.appendChild(star);
+      }
+    }
+
+    function startShootingStars() {
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+
+      setInterval(() => {
+        const s = document.createElement("div");
+        s.className = "shooting-star";
+        s.style.left = (Math.random() * 100).toFixed(2) + "vw";
+        s.style.top = "-10vh";
+        starsContainer.appendChild(s);
+        setTimeout(() => s.remove(), 1600);
+      }, 3200);
+    }
+
+    async function boot(force) {
+      statusEl.textContent = "Zaman ayarlanıyor...";
+      titleEl.textContent = "Vakit Bekleniyor...";
+      timerEl.textContent = "--:--:--";
+      dynamicEl.textContent = "Zaman kalbin ritmine göre ayarlanıyor...";
+      stopTick();
+
+      const todayKey = getTodayKey();
+      const cached = loadCache();
+
+      if (!force && cached?.dateKey === todayKey && cached?.data?.imsak && cached?.data?.maghrib) {
+        if (cached?.geo?.city) {
+          cityInput.value = cached.geo.city;
+          countryInput.value = cached.geo.country || countryInput.value;
+          savePrefs({ ...prefs, city: cached.geo.city, country: cached.geo.country || prefs.country });
+        }
+        statusEl.textContent = cached.label || "Kaydedilmiş ayarlarla uyarlandı.";
+        applyTimings(cached.data.imsak, cached.data.maghrib);
+        return;
+      }
+
+      const gotGeo = await tryGeolocation();
+      if (gotGeo) return;
+
+      await fetchByCity(prefs.city, prefs.country, prefs.method, "Şehir ayarı ile uyarlandı.", null);
+    }
+
+    async function applyManualCity() {
+      const city = (cityInput.value || "").trim() || DEFAULT_CITY;
+      const country = (countryInput.value || "").trim() || DEFAULT_COUNTRY;
+      const method = clampInt(parseInt(methodInput.value, 10), 0, 99, DEFAULT_METHOD);
+
+      savePrefs({ ...prefs, city, country, method });
+      statusEl.textContent = "Şehir ayarı kaydedildi. Zaman alınıyor...";
+      await fetchByCity(city, country, method, `${city} konumuna göre uyarlandı.`, { city, country });
+    }
+
+    async function tryGeolocation() {
+      if (!navigator.geolocation) return false;
+
+      const options = { enableHighAccuracy: false, timeout: 8000, maximumAge: 10 * 60 * 1000 };
+
+      return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+
+            statusEl.textContent = "Konum bulundu. Şehir ismi alınıyor...";
+            const geo = await reverseGeocode(lat, lng);
+            if (geo?.city) {
+              cityInput.value = geo.city;
+              if (geo.country) countryInput.value = geo.country;
+              savePrefs({ ...prefs, city: geo.city, country: geo.country || prefs.country });
+            }
+
+            const method = prefs.method;
+            const label = geo?.city ? `${geo.city} konumuna göre uyarlandı.` : "Bulunduğun konuma göre uyarlandı.";
+            await fetchByCoordinates(lat, lng, method, label, geo);
+            resolve(true);
+          },
+          async () => {
+            statusEl.textContent = "Konum izni yok. Şehir ayarı deneniyor...";
+            resolve(false);
+          },
+          options
+        );
+      });
+    }
+
+    async function fetchByCoordinates(lat, lng, method, label, geo) {
+      const date = getTodayDateDmy();
+      const url = `https://api.aladhan.com/v1/timings/${date}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&method=${encodeURIComponent(method)}`;
+
+      try {
+        const json = await fetchJson(url);
+        const t = json?.data?.timings;
+        if (!t?.Imsak || !t?.Maghrib) throw new Error("invalid");
+        statusEl.textContent = label;
+        const imsak = normalizeTime(t.Imsak);
+        const maghrib = normalizeTime(t.Maghrib);
+        applyTimings(imsak, maghrib);
+        storeCache(label, { imsak, maghrib }, geo);
+      } catch {
+        statusEl.textContent = "Vakit alınamadı. Şehir ayarı deneniyor...";
+        await fetchByCity(prefs.city, prefs.country, prefs.method, `${prefs.city} konumuna göre uyarlandı.`, { city: prefs.city, country: prefs.country });
+      }
+    }
+
+    async function fetchByCity(city, country, method, label, geo) {
+      const now = new Date();
+      const day = String(now.getDate()).padStart(2, "0");
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const year = String(now.getFullYear());
+      const url = `https://api.aladhan.com/v1/timingsByCity/${day}-${month}-${year}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${encodeURIComponent(method)}`;
+
+      try {
+        const json = await fetchJson(url);
+        const t = json?.data?.timings;
+        if (!t?.Imsak || !t?.Maghrib) throw new Error("invalid");
+        statusEl.textContent = label;
+        const imsak = normalizeTime(t.Imsak);
+        const maghrib = normalizeTime(t.Maghrib);
+        applyTimings(imsak, maghrib);
+        storeCache(label, { imsak, maghrib }, geo);
+      } catch {
+        statusEl.textContent = "Vakit alınamadı. İnterneti kontrol et ya da şehir gir.";
+        titleEl.textContent = "Bekleniyor...";
+        timerEl.textContent = "--:--:--";
+        dynamicEl.textContent = "Bir yerlerde aynı gökyüzü var… Tekrar deneriz.";
+        resetTimeUI();
+        stopTick();
+      }
+    }
+
+    function applyTimings(imsakStr, maghribStr) {
+      const now = new Date();
+      const imsakEpoch = buildTodayEpoch(now, imsakStr);
+      const maghribEpoch = buildTodayEpoch(now, maghribStr);
+      const nextImsakEpoch = Number.isFinite(imsakEpoch) ? imsakEpoch + 24 * 60 * 60 * 1000 : null;
+
+      timings = {
+        imsak: imsakStr,
+        maghrib: maghribStr,
+        imsakEpoch,
+        maghribEpoch,
+        nextImsakEpoch
+      };
+
+      imsakTimeEl.textContent = imsakStr || "--:--";
+      iftarTimeEl.textContent = maghribStr || "--:--";
+
+      startTick();
+      renderAll(true);
+    }
+
+    function startTick() {
+      stopTick();
+      const schedule = () => {
+        renderAll(false);
+        const drift = Date.now() % 1000;
+        tickTimer = setTimeout(schedule, 1000 - drift);
+      };
+      schedule();
+    }
+
+    function stopTick() {
+      if (tickTimer) clearTimeout(tickTimer);
+      tickTimer = null;
+    }
+
+    function renderAll(initial) {
+      if (!timings?.imsakEpoch || !timings?.maghribEpoch) {
+        timerEl.textContent = "--:--:--";
+        phaseLabelEl.textContent = "Vakit bekleniyor";
+        fastingNowEl.textContent = "--";
+        mainLabelEl.textContent = "--";
+        mainMinutesEl.textContent = "--";
+        mainFillEl.style.width = "0%";
+        imsakTagEl.textContent = "--";
+        iftarTagEl.textContent = "--";
+        imsakFillEl.style.width = "0%";
+        iftarFillEl.style.width = "0%";
+        return;
+      }
+
+      const nowMs = Date.now();
+      const midnight = startOfTodayEpoch(nowMs);
+
+      const imsakMs = timings.imsakEpoch;
+      const iftarMs = timings.maghribEpoch;
+      const nextImsakMs = timings.nextImsakEpoch;
+
+      const phase = computePhase(nowMs, imsakMs, iftarMs);
+      const band = timeBand(new Date(nowMs).getHours());
+
+      const nextTarget = computeNextTarget(phase, imsakMs, iftarMs, nextImsakMs);
+      titleEl.textContent = nextTarget.title;
+      renderCountdown(nextTarget.targetMs, nowMs);
+
+      const fastingNow = phase === "FASTING";
+      fastingNowEl.textContent = fastingNow ? "Evet" : "Hayır";
+
+      phaseLabelEl.textContent =
+        phase === "BEFORE_IMSAK" ? "Oruç başlamadı" :
+        phase === "FASTING" ? "Oruç devam ediyor" :
+        "Oruç bitti";
+
+      const imsakRemainingMin = Math.ceil((imsakMs - nowMs) / 60000);
+      const iftarRemainingMin = Math.ceil((iftarMs - nowMs) / 60000);
+
+      imsakTagEl.textContent = imsakRemainingMin > 0 ? `Kalan ${imsakRemainingMin} dk` : "Geçti";
+      iftarTagEl.textContent = iftarRemainingMin > 0 ? `Kalan ${iftarRemainingMin} dk` : "Geçti";
+
+      const imsakPct = clamp01((nowMs - midnight) / (imsakMs - midnight));
+      imsakFillEl.style.width = (imsakMs > midnight ? (imsakPct * 100).toFixed(2) : 0) + "%";
+
+      let iftarPct = 0;
+      if (nowMs <= imsakMs) iftarPct = 0;
+      else if (nowMs >= iftarMs) iftarPct = 1;
+      else iftarPct = clamp01((nowMs - imsakMs) / (iftarMs - imsakMs));
+      iftarFillEl.style.width = (iftarPct * 100).toFixed(2) + "%";
+
+      const main = computeMainProgress(nowMs, phase, midnight, imsakMs, iftarMs, nextImsakMs);
+      mainFillEl.style.width = (main.pct * 100).toFixed(2) + "%";
+      mainLabelEl.textContent = main.label;
+      mainMinutesEl.textContent = main.minutesLabel;
+
+      if (initial || shouldRefreshMessage(nowMs)) {
+        ensureDefaultMessageBank(420);
+        dynamicEl.textContent = pickMessageForNow(phase, band, nowMs, imsakMs, iftarMs, prefs.city);
+      }
+
+      maybeFireAlerts(nowMs, imsakMs, iftarMs);
+      syncDailyUI();
+    }
+
+    function shouldRefreshMessage(nowMs) {
+      const s = Math.floor(nowMs / 1000);
+      return s % 30 === 3;
+    }
+
+    function maybeFireAlerts(nowMs, imsakMs, iftarMs) {
+      const dayKey = getTodayKey();
+      const state = loadAlertState();
+      const fired = state?.[dayKey] || { imsak: false, iftar: false };
+
+      if (!fired.imsak && nowMs >= imsakMs && nowMs <= imsakMs + 60_000) {
+        fired.imsak = true;
+        state[dayKey] = fired;
+        saveAlertState(state);
+        unlockAudioIfNeeded().then(() => playChime("imsak"));
+      }
+
+      if (!fired.iftar && nowMs >= iftarMs && nowMs <= iftarMs + 60_000) {
+        fired.iftar = true;
+        state[dayKey] = fired;
+        saveAlertState(state);
+        unlockAudioIfNeeded().then(() => playChime("iftar"));
+      }
+    }
+
+    function renderCountdown(targetMs, nowMs) {
+      if (!targetMs || !Number.isFinite(targetMs)) {
+        timerEl.textContent = "--:--:--";
+        return;
+      }
+
+      const diff = targetMs - nowMs;
+
+      if (diff <= 0) {
+        timerEl.textContent = "Vakit Geldi!";
+        setTimeout(() => boot(true), 20_000);
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      timerEl.textContent =
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    function computePhase(nowMs, imsakMs, iftarMs) {
+      if (nowMs < imsakMs) return "BEFORE_IMSAK";
+      if (nowMs >= imsakMs && nowMs < iftarMs) return "FASTING";
+      return "AFTER_IFTAR";
+    }
+
+    function computeNextTarget(phase, imsakMs, iftarMs, nextImsakMs) {
+      if (phase === "BEFORE_IMSAK") return { title: "Sahura Kalan Süre", targetMs: imsakMs };
+      if (phase === "FASTING") return { title: "İftara Kalan Süre", targetMs: iftarMs };
+      return { title: "Yarının Sahuruna Kalan Süre", targetMs: nextImsakMs || (imsakMs + 24 * 60 * 60 * 1000) };
+    }
+
+    function computeMainProgress(nowMs, phase, midnight, imsakMs, iftarMs, nextImsakMs) {
+      if (phase === "BEFORE_IMSAK") {
+        const total = imsakMs - midnight;
+        const done = nowMs - midnight;
+        const pct = total > 0 ? clamp01(done / total) : 0;
+        const leftMin = Math.max(0, Math.ceil((imsakMs - nowMs) / 60000));
+        return { pct, label: "Gece akıyor", minutesLabel: `Sahura ${leftMin} dk` };
+      }
+
+      if (phase === "FASTING") {
+        const total = iftarMs - imsakMs;
+        const done = nowMs - imsakMs;
+        const pct = total > 0 ? clamp01(done / total) : 0;
+        const leftMin = Math.max(0, Math.ceil((iftarMs - nowMs) / 60000));
+        return { pct, label: "Oruç ilerliyor", minutesLabel: `İftara ${leftMin} dk` };
+      }
+
+      const end = nextImsakMs || (imsakMs + 24 * 60 * 60 * 1000);
+      const total = end - iftarMs;
+      const done = nowMs - iftarMs;
+      const pct = total > 0 ? clamp01(done / total) : 0;
+      const leftMin = Math.max(0, Math.ceil((end - nowMs) / 60000));
+      return { pct, label: "Gece usulca", minutesLabel: `Yarın sahura ${leftMin} dk` };
+    }
+
+    function timeBand(h) {
+      if (h >= 5 && h < 11) return "MORNING";
+      if (h >= 11 && h < 17) return "DAY";
+      if (h >= 17 && h < 22) return "EVENING";
+      return "NIGHT";
+    }
+
+    async function reverseGeocode(lat, lng) {
+      const url1 = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=tr`;
+      try {
+        const j = await fetchJson(url1, 9000);
+        const city = j?.city || j?.locality || j?.principalSubdivision;
+        const country = j?.countryName;
+        if (city) return { city: String(city), country: country ? String(country) : "" };
+      } catch {}
+
+      const url2 = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=10&addressdetails=1&accept-language=tr`;
+      try {
+        const j = await fetchJson(url2, 9000);
+        const a = j?.address || {};
+        const city = a.city || a.town || a.village || a.county || a.state;
+        const country = a.country;
+        if (city) return { city: String(city), country: country ? String(country) : "" };
+      } catch {}
+
+      return null;
+    }
+
+    function normalizeTime(raw) {
+      const s = String(raw || "").trim();
+      const m = s.match(/(\d{1,2}):(\d{2})/);
+      if (!m) return s;
+      return String(m[1]).padStart(2, "0") + ":" + m[2];
+    }
+
+    function buildTodayEpoch(now, hhmm) {
+      const m = String(hhmm || "").match(/(\d{1,2}):(\d{2})/);
+      if (!m) return NaN;
+      const h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      if (!Number.isFinite(h) || !Number.isFinite(min)) return NaN;
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, min, 0, 0).getTime();
+    }
+
+    function startOfTodayEpoch(nowMs) {
+      const d = new Date(nowMs);
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0).getTime();
+    }
+
+    function resetTimeUI() {
+      imsakTimeEl.textContent = "--:--";
+      iftarTimeEl.textContent = "--:--";
+      imsakTagEl.textContent = "--";
+      iftarTagEl.textContent = "--";
+      imsakFillEl.style.width = "0%";
+      iftarFillEl.style.width = "0%";
+      mainFillEl.style.width = "0%";
+      mainLabelEl.textContent = "--";
+      mainMinutesEl.textContent = "--";
+      phaseLabelEl.textContent = "--";
+      fastingNowEl.textContent = "--";
+    }
+
+    async function fetchJson(url, timeoutMs = 10_000) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+        if (!res.ok) throw new Error("http");
+        return await res.json();
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    function getTodayDateDmy() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = String(d.getFullYear());
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function clampInt(v, min, max, fallback) {
+      if (!Number.isFinite(v)) return fallback;
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function clamp01(x) {
+      if (!Number.isFinite(x)) return 0;
+      return Math.max(0, Math.min(1, x));
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(LS_PREFS);
+        if (!raw) {
+          return {
+            city: DEFAULT_CITY,
+            country: DEFAULT_COUNTRY,
+            method: DEFAULT_METHOD,
+            alertsEnabled: true,
+            dailyMessageMode: true,
+            dailyTag: "ANY"
+          };
+        }
+        const obj = JSON.parse(raw);
+        return {
+          city: String(obj.city || DEFAULT_CITY),
+          country: String(obj.country || DEFAULT_COUNTRY),
+          method: clampInt(parseInt(obj.method, 10), 0, 99, DEFAULT_METHOD),
+          alertsEnabled: obj.alertsEnabled !== false,
+          dailyMessageMode: obj.dailyMessageMode !== false,
+          dailyTag: ["ANY","ROMANTIK","DUA","KISA","UZUN"].includes(obj.dailyTag) ? obj.dailyTag : "ANY"
+        };
+      } catch {
+        return {
+          city: DEFAULT_CITY,
+          country: DEFAULT_COUNTRY,
+          method: DEFAULT_METHOD,
+          alertsEnabled: true,
+          dailyMessageMode: true,
+          dailyTag: "ANY"
+        };
+      }
+    }
+
+    function savePrefs(next) {
+      const normalized = {
+        city: String(next.city || DEFAULT_CITY),
+        country: String(next.country || DEFAULT_COUNTRY),
+        method: clampInt(parseInt(next.method, 10), 0, 99, DEFAULT_METHOD),
+        alertsEnabled: next.alertsEnabled !== false,
+        dailyMessageMode: next.dailyMessageMode !== false,
+        dailyTag: ["ANY","ROMANTIK","DUA","KISA","UZUN"].includes(next.dailyTag) ? next.dailyTag : "ANY"
+      };
+      localStorage.setItem(LS_PREFS, JSON.stringify(normalized));
+      prefs.city = normalized.city;
+      prefs.country = normalized.country;
+      prefs.method = normalized.method;
+      prefs.alertsEnabled = normalized.alertsEnabled;
+      prefs.dailyMessageMode = normalized.dailyMessageMode;
+      prefs.dailyTag = normalized.dailyTag;
+      methodInput.value = String(normalized.method);
+      alertsToggle.checked = !!normalized.alertsEnabled;
+      dailyToggle.checked = !!normalized.dailyMessageMode;
+      dailyTagSelect.value = normalized.dailyTag;
+      syncAudioStatus();
+      syncDailyUI();
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(LS_CACHE);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        return obj && typeof obj === "object" ? obj : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function storeCache(label, data, geo) {
+      const payload = {
+        dateKey: getTodayKey(),
+        label: String(label || ""),
+        data: {
+          imsak: String(data.imsak || ""),
+          maghrib: String(data.maghrib || "")
+        },
+        geo: geo && geo.city ? { city: String(geo.city), country: String(geo.country || "") } : null
+      };
+      localStorage.setItem(LS_CACHE, JSON.stringify(payload));
+    }
+
+    function loadAlertState() {
+      try {
+        const raw = localStorage.getItem(LS_ALERTS);
+        if (!raw) return {};
+        const obj = JSON.parse(raw);
+        return obj && typeof obj === "object" ? obj : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAlertState(state) {
+      localStorage.setItem(LS_ALERTS, JSON.stringify(state || {}));
+    }
+
+    function hashString(s) {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getCheckedTags() {
+      const inputs = editorTagsWrap.querySelectorAll("input[type='checkbox']");
+      const tags = [];
+      inputs.forEach(x => { if (x.checked) tags.push(x.value); });
+      return tags;
+    }
+
+    function setCheckedTags(tags) {
+      const set = new Set((tags || []).map(String));
+      const inputs = editorTagsWrap.querySelectorAll("input[type='checkbox']");
+      inputs.forEach(x => { x.checked = set.has(x.value); });
+    }
+
+    function normalizeMsg(m) {
+      const rawTags = Array.isArray(m.tags) ? m.tags.map(String) : [];
+      const cleanTags = rawTags.filter(t => ["ROMANTIK","DUA","KISA","UZUN"].includes(t));
+      return {
+        id: String(m.id || uid()),
+        text: String(m.text || "").trim(),
+        phase: ["ANY","BEFORE_IMSAK","FASTING","AFTER_IFTAR"].includes(m.phase) ? m.phase : "ANY",
+        band: ["ANY","MORNING","DAY","EVENING","NIGHT"].includes(m.band) ? m.band : "ANY",
+        tags: cleanTags,
+        enabled: m.enabled !== false,
+        createdAt: Number.isFinite(m.createdAt) ? m.createdAt : Date.now(),
+        source: String(m.source || "")
+      };
+    }
+
+    function uid() {
+      return Math.random().toString(16).slice(2) + "-" + Date.now().toString(16);
+    }
+
+    function loadMsgBank() {
+      try {
+        const raw = localStorage.getItem(LS_MSG_BANK);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr.map(normalizeMsg) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMsgBank(arr) {
+      localStorage.setItem(LS_MSG_BANK, JSON.stringify((arr || []).map(normalizeMsg)));
+    }
+
+    function renderMsgBankUI() {
+      const bank = loadMsgBank().filter(m => m.text.length);
+      saveMsgBank(bank);
+
+      const q = (msgSearch.value || "").trim().toLowerCase();
+      const tagFilter = filterTagSelect.value;
+
+      const shown = bank.filter(m => {
+        if (!m.enabled) return false;
+        if (q && !m.text.toLowerCase().includes(q)) return false;
+        if (tagFilter && tagFilter !== "ANY") {
+          const autoTag = deriveLengthTag(m.text);
+          const tags = new Set([...(m.tags || []), autoTag]);
+          if (!tags.has(tagFilter)) return false;
+        }
+        return true;
+      });
+
+      if (!shown.length) {
+        msgList.innerHTML = `
+          <div class="weekItem">
+            <div class="wkLeft">
+              <div class="wkDate">Eşleşen mesaj yok</div>
+              <div class="wkHijri">Filtreyi değiştir ya da yeni mesaj ekle.</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      msgList.innerHTML = shown
+        .sort((a,b) => b.createdAt - a.createdAt)
+        .slice(0, 120)
+        .map(m => {
+          const autoLen = deriveLengthTag(m.text);
+          const uniqTags = Array.from(new Set([...(m.tags || []), autoLen]));
+          const badges = uniqTags.map(t => `<span class="badge">${escapeHtml(tagLabel(t))}</span>`).join("");
+          const meta = `${m.phase}/${m.band}`;
+          const snippet = m.text.length > 180 ? m.text.slice(0, 180) + "…" : m.text;
+
+          return `
+            <div class="weekItem" data-id="${escapeHtml(m.id)}">
+              <div class="wkLeft">
+                <div class="wkDate">${escapeHtml(snippet)}</div>
+                <div class="wkHijri">${escapeHtml(meta)}</div>
+                <div class="badges">${badges}</div>
+              </div>
+              <div class="wkRight">
+                <button class="btn ghost" type="button" data-act="edit">Düzenle</button>
+                <button class="btn danger" type="button" data-act="del">Sil</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      msgList.querySelectorAll(".weekItem").forEach(node => {
+        node.addEventListener("click", (e) => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          const id = node.getAttribute("data-id");
+          const act = btn.getAttribute("data-act");
+          if (!id || !act) return;
+          if (act === "edit") startEditMsg(id);
+          if (act === "del") deleteMsg(id);
+        });
+      });
+    }
+
+    function tagLabel(t) {
+      if (t === "ROMANTIK") return "Romantik";
+      if (t === "DUA") return "Dua";
+      if (t === "KISA") return "Kısa";
+      if (t === "UZUN") return "Uzun";
+      return t;
+    }
+
+    function deriveLengthTag(text) {
+      const n = String(text || "").trim().length;
+      return n <= 90 ? "KISA" : "UZUN";
+    }
+
+    function startEditMsg(id) {
+      const bank = loadMsgBank();
+      const m = bank.find(x => x.id === id);
+      if (!m) return;
+
+      msgEditingId = id;
+      txtMsg.value = m.text;
+      selMsgPhase.value = m.phase;
+      selMsgBand.value = m.band;
+      setCheckedTags(m.tags || []);
+      btnMsgSave.textContent = "Kaydet";
+      btnMsgCancel.disabled = false;
+      txtMsg.focus();
+    }
+
+    function cancelEditMsg() {
+      msgEditingId = null;
+      txtMsg.value = "";
+      selMsgPhase.value = "ANY";
+      selMsgBand.value = "ANY";
+      setCheckedTags([]);
+      btnMsgSave.textContent = "Ekle";
+      btnMsgCancel.disabled = true;
+    }
+
+    function upsertMsgFromEditor() {
+      const text = (txtMsg.value || "").trim();
+      if (!text) return;
+
+      const phase = selMsgPhase.value;
+      const band = selMsgBand.value;
+      let tags = getCheckedTags();
+
+      const autoLen = deriveLengthTag(text);
+      const set = new Set(tags);
+      if (!set.has("KISA") && !set.has("UZUN")) set.add(autoLen);
+      tags = Array.from(set);
+
+      const bank = loadMsgBank();
+      if (msgEditingId) {
+        const i = bank.findIndex(x => x.id === msgEditingId);
+        if (i >= 0) {
+          bank[i] = normalizeMsg({
+            ...bank[i],
+            text,
+            phase,
+            band,
+            tags,
+            enabled: true
+          });
+        }
+      } else {
+        bank.unshift(normalizeMsg({
+          id: uid(),
+          text,
+          phase,
+          band,
+          tags,
+          enabled: true,
+          createdAt: Date.now(),
+          source: "user"
+        }));
+      }
+
+      saveMsgBank(bank);
+      cancelEditMsg();
+    }
+
+    function deleteMsg(id) {
+      const bank = loadMsgBank();
+      const m = bank.find(x => x.id === id);
+      if (!m) return;
+      if (!confirm("Bu mesaj silinsin mi?")) return;
+      saveMsgBank(bank.filter(x => x.id !== id));
+    }
+
+    function templateMessage(text, ctx) {
+      return String(text || "")
+        .replaceAll("{a}", ctx.a || "")
+        .replaceAll("{b}", ctx.b || "")
+        .replaceAll("{city}", ctx.city || "")
+        .replaceAll("{cityPart}", ctx.cityPart || "")
+        .replaceAll("{phase}", ctx.phase || "")
+        .replaceAll("{band}", ctx.band || "");
+    }
+
+    function pickMessageForNow(phase, band, nowMs, imsakMs, iftarMs, city) {
+      const a = PERSON_A;
+      const b = PERSON_B;
+      const cityPart = city ? ` ${city} göğünde` : " aynı gökyüzünde";
+
+      if (prefs.dailyMessageMode) {
+        const daily = getDailyMessageId();
+        const bank = loadMsgBank().filter(m => m.enabled && m.text);
+        const found = bank.find(m => m.id === daily) || null;
+        if (found) {
+          return templateMessage(found.text, { a, b, city, cityPart, phase, band });
+        }
+      }
+
+      const bank = loadMsgBank().filter(m => m.enabled && m.text);
+      if (bank.length) {
+        const eligible = bank.filter(m =>
+          (m.phase === "ANY" || m.phase === phase) &&
+          (m.band === "ANY" || m.band === band)
+        );
+        const list = eligible.length ? eligible : bank;
+        const seed = hashString(`${getTodayKey()}|${phase}|${band}|${Math.floor(nowMs/60000)}|${city}`);
+        const chosen = list[seed % list.length];
+        return templateMessage(chosen.text, { a, b, city, cityPart, phase, band });
+      }
+
+      return pickPersonalMessage(phase, nowMs, imsakMs, iftarMs, city);
+    }
+
+    function syncDailyUI() {
+      dailyStateEl.textContent = prefs.dailyMessageMode ? "Açık" : "Kapalı";
+    }
+
+    function forceRefreshDynamic(hard) {
+      const nowMs = Date.now();
+      if (!timings?.imsakEpoch || !timings?.maghribEpoch) {
+        dynamicEl.textContent = "Zaman kalbin ritmine göre ayarlanıyor...";
+        return;
+      }
+      if (hard) ensureDefaultMessageBank(420);
+      const phase = computePhase(nowMs, timings.imsakEpoch, timings.maghribEpoch);
+      const band = timeBand(new Date(nowMs).getHours());
+      dynamicEl.textContent = pickMessageForNow(phase, band, nowMs, timings.imsakEpoch, timings.maghribEpoch, prefs.city);
+    }
+
+    function dayIndexFromKey(key) {
+      const m = String(key).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      const y = parseInt(m[1], 10);
+      const mo = parseInt(m[2], 10) - 1;
+      const d = parseInt(m[3], 10);
+      if (!Number.isFinite(y) || !Number.isFinite(mo) || !Number.isFinite(d)) return null;
+      return Math.floor(Date.UTC(y, mo, d) / 86400000);
+    }
+
+    function loadDailySeq() {
+      try {
+        const raw = localStorage.getItem(LS_DAILY_SEQ);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        return obj && typeof obj === "object" ? obj : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveDailySeq(obj) {
+      localStorage.setItem(LS_DAILY_SEQ, JSON.stringify(obj || {}));
+    }
+
+    function getDailyPoolIds() {
+      const bank = loadMsgBank().filter(m => m.enabled && m.text);
+      if (!bank.length) return [];
+      const dailyTag = prefs.dailyTag || "ANY";
+
+      const anyAny = bank.filter(m => m.phase === "ANY" && m.band === "ANY");
+      const base = anyAny.length ? anyAny : bank;
+
+      const ids = base
+        .filter(m => {
+          if (dailyTag === "ANY") return true;
+          const autoLen = deriveLengthTag(m.text);
+          const tags = new Set([...(m.tags || []), autoLen]);
+          return tags.has(dailyTag);
+        })
+        .sort((a,b) => a.createdAt - b.createdAt)
+        .map(m => m.id);
+
+      return ids;
+    }
+
+    function getDailyMessageId() {
+      const today = getTodayKey();
+      const todayIdx = dayIndexFromKey(today);
+      const pool = getDailyPoolIds();
+      if (!pool.length) return null;
+
+      const st = loadDailySeq() || {};
+      const lastKey = String(st.lastDateKey || "");
+      const lastIdx = dayIndexFromKey(lastKey);
+      let cursor = Number.isFinite(st.cursor) ? st.cursor : 0;
+
+      if (today !== lastKey) {
+        if (Number.isFinite(todayIdx) && Number.isFinite(lastIdx)) {
+          const diff = Math.max(1, todayIdx - lastIdx);
+          cursor = (cursor + diff) % pool.length;
+        } else {
+          cursor = (cursor + 1) % pool.length;
+        }
+        saveDailySeq({ lastDateKey: today, cursor, todayId: pool[cursor] });
+        return pool[cursor];
+      }
+
+      const todayId = String(st.todayId || "");
+      if (todayId && pool.includes(todayId)) return todayId;
+
+      cursor = cursor % pool.length;
+      saveDailySeq({ lastDateKey: today, cursor, todayId: pool[cursor] });
+      return pool[cursor];
+    }
+
+    function advanceTodayDailyMessage() {
+      const today = getTodayKey();
+      const pool = getDailyPoolIds();
+      if (!pool.length) return null;
+
+      const st = loadDailySeq() || {};
+      let cursor = Number.isFinite(st.cursor) ? st.cursor : 0;
+      cursor = (cursor + 1) % pool.length;
+      saveDailySeq({ lastDateKey: today, cursor, todayId: pool[cursor] });
+      return pool[cursor];
+    }
+
+    function ensureDefaultMessageBank(minCount, force) {
+      const bank = loadMsgBank();
+      const hasEnough = bank.length >= minCount;
+      if (!force && hasEnough) return;
+
+      const existing = new Set(bank.map(m => m.text));
+      const extra = generateDefaultPack(existing, Math.max(0, minCount - bank.length));
+      if (!extra.length && !force) return;
+
+      const merged = [...bank, ...extra].map(normalizeMsg);
+      saveMsgBank(merged);
+    }
+
+    function generateDefaultPack(existingSet, need) {
+      const out = [];
+
+      const romanticOpen = [
+        "Aynı gökyüzüne bakınca mesafe küçülür.",
+        "Kalbim senin saatine ayarlı.",
+        "Bugün de adınla başlıyor içim.",
+        "Sessizlikte bile adını duyuyorum.",
+        "Gülüşün, günün en güzel vakti."
+      ];
+
+      const romanticMid = [
+        "{cityPart} bir yerlerde aynı yıldızlar yanıyor.",
+        "Bir niyet gibi, bir dua gibi içimdesin.",
+        "Sabır da sevgi de sende güzelleşiyor.",
+        "Gözlerim uzağı görse de kalbim seni bulur.",
+        "Bir gün değil, her gün “biz” olsun."
+      ];
+
+      const romanticClose = [
+        "İyi ki varsın {a}.",
+        "Sana sarılmayı hep erteliyorum, ama sevgimi hiç.",
+        "Bugün de sana düşüyor içimdeki ışık.",
+        "Gözlerini düşününce içim sakinleşiyor.",
+        "Bana en güzel gelen, adın."
+      ];
+
+      const duaOpen = [
+        "Allah kalbine ferahlık versin.",
+        "Rabbim yolunu aydınlatsın.",
+        "Dualarım hep seninle.",
+        "Hayırlı bir gün olsun.",
+        "Kalbine huzur dolsun."
+      ];
+
+      const duaMid = [
+        "{cityPart} sabırla güzelleşen bir gün.",
+        "Niyetin kabul olsun, gönlün rahat olsun.",
+        "Her zorlukla beraber bir kolaylık var.",
+        "Gönlüne düşen her güzel şey büyüsün.",
+        "Yüreğin yormasın, umutların çoğalsın."
+      ];
+
+      const duaClose = [
+        "Amin.",
+        "İnşallah.",
+        "Hayırlısı olsun.",
+        "Rabbim korusun.",
+        "Gönlüne göre versin."
+      ];
+
+      const bands = ["ANY","MORNING","DAY","EVENING","NIGHT"];
+      const phases = ["ANY","BEFORE_IMSAK","FASTING","AFTER_IFTAR"];
+
+      function pushUnique(text, phase, band, tags) {
+        const t = String(text || "").trim();
+        if (!t) return;
+        if (existingSet.has(t)) return;
+        existingSet.add(t);
+        out.push(normalizeMsg({
+          id: uid(),
+          text: t,
+          phase,
+          band,
+          tags,
+          enabled: true,
+          createdAt: Date.now() - Math.floor(Math.random() * 1_000_000_000),
+          source: "default"
+        }));
+      }
+
+      const want = Math.max(need, 480);
+
+      for (let i = 0; i < want; i++) {
+        const phase = phases[i % phases.length];
+        const band = bands[i % bands.length];
+
+        const isDua = (i % 4 === 0) || (phase === "FASTING" && i % 2 === 0);
+        const baseTags = isDua ? ["DUA"] : ["ROMANTIK"];
+
+        const o = isDua ? duaOpen : romanticOpen;
+        const m = isDua ? duaMid : romanticMid;
+        const c = isDua ? duaClose : romanticClose;
+
+        const text = `${o[(i + 1) % o.length]} ${m[(i + 3) % m.length]} ${c[(i + 5) % c.length]}`;
+        const lenTag = deriveLengthTag(text);
+        pushUnique(text, phase, band, Array.from(new Set([...baseTags, lenTag])));
+
+        if (out.length >= need && need > 0) break;
+      }
+
+      return out;
+    }
+
+    function pickPersonalMessage(phase, nowMs, imsakMs, iftarMs, city) {
+      const band = timeBand(new Date(nowMs).getHours());
+      const dayKey = getTodayKey();
+      const seed = hashString(`${dayKey}|${phase}|${band}|${city || ""}`);
+
+      const nearIftar = Math.abs(iftarMs - nowMs) <= 8 * 60 * 1000;
+      const nearImsak = Math.abs(imsakMs - nowMs) <= 8 * 60 * 1000;
+
+      const cityPart = city ? ` ${city} göğünde` : " aynı gökyüzünde";
+
+      if (nearIftar) return `İftar yakında…${cityPart} kalbim sana ayarlı. Afiyet olsun.`;
+      if (nearImsak) return `İmsak yakında…${cityPart} niyet tamam, kalp tamam.`;
+
+      const base = {
+        MORNING: {
+          BEFORE_IMSAK: [
+            `Gün doğmadan önce${cityPart} seni düşünüyorum.`,
+            `Bir yudum su, bir niyet…${cityPart} adın aklımda.`,
+            `Sahura doğru${cityPart} mesafe küçülür.`
+          ],
+          FASTING: [
+            `Gün başladı…${cityPart} sabırla güzelleşiyor.`,
+            `Bugün de${cityPart} “sen” diye başlıyor.`,
+            `Oruç sürüyor…${cityPart} kalbim yanında.`
+          ],
+          AFTER_IFTAR: [
+            `İftar sonrası…${cityPart} huzur gibi.`,
+            `Gecenin ilk saatleri…${cityPart} iyi ki varsın.`,
+            `Yarın için${cityPart} dua gibi bir “biz”.`
+          ]
+        },
+        DAY: {
+          BEFORE_IMSAK: [
+            `Gece uzun değil…${cityPart} sen daha yakınsın.`,
+            `Uyku ile uyanıklık arasında…${cityPart} adın.`,
+            `Sahura az kaldı…${cityPart} seni bekliyorum.`
+          ],
+          FASTING: [
+            `Gün ortası…${cityPart} sabrın en güzel hali.`,
+            `İçimde bir saat var…${cityPart} seni sayıyor.`,
+            `Oruçta…${cityPart} gözlerim de kalbim de aynı yere bakıyor.`
+          ],
+          AFTER_IFTAR: [
+            `Akşam oldu…${cityPart} gün yumuşadı.`,
+            `İftar geçti…${cityPart} gülüşün kaldı.`,
+            `Geceye doğru…${cityPart} sevgimiz büyür.`
+          ]
+        },
+        EVENING: {
+          BEFORE_IMSAK: [
+            `Gece yaklaşırken…${cityPart} niyetim sende.`,
+            `Yıldızlar çıktı…${cityPart} bir tanesi “biz”.`,
+            `Sessizlikte…${cityPart} adını duyuyorum.`
+          ],
+          FASTING: [
+            `İftara doğru…${cityPart} kalbim hızlanır.`,
+            `Az kaldı…${cityPart} sabırla güzelsin.`,
+            `Gün batımı…${cityPart} ikimiz gibi.`
+          ],
+          AFTER_IFTAR: [
+            `Afiyet olsun…${cityPart} sevgimi de kat.`,
+            `İftar sonrası…${cityPart} içim sakin.`,
+            `Bu akşam…${cityPart} dualarım sana.`
+          ]
+        },
+        NIGHT: {
+          BEFORE_IMSAK: [
+            `Gece derin…${cityPart} ben sana yakın.`,
+            `Sahura kadar…${cityPart} kalbim nöbette.`,
+            `Uykunun içinde…${cityPart} adın bir ışık.`
+          ],
+          FASTING: [
+            `Sabır sessiz…${cityPart} sevgi yüksek ses.`,
+            `Oruç bitene kadar…${cityPart} yanındayım.`,
+            `Kalbim…${cityPart} hep aynı isimde duruyor.`
+          ],
+          AFTER_IFTAR: [
+            `Gece başladı…${cityPart} dileklerimiz aynı.`,
+            `Yarın yine…${cityPart} aynı kalpte buluşuruz.`,
+            `Karanlığın içinden…${cityPart} sana bir gülüş bıraktım.`
+          ]
+        }
+      };
+
+      const bank = base[band][phase] || ["Zeynep & Levent: Aynı göğe bakınca mesafe küçülür."];
+      return bank[seed % bank.length];
+    }
+  </script>
+</body>
+</html>
